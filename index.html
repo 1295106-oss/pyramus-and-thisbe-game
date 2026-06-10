@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pyramus and Thisbe Game</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 40px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+}
+#game {
+    margin-top: 20px;
+    font-size: 22px;
+}
+</style>
+</head>
+<body>
+
+<h1>Pyramus and Thisbe: Secret Message Quest</h1>
+
+<p>Help Pyramus and Thisbe meet by reaching 20 spaces!</p>
+
+<button onclick="rollDice()">Roll Dice</button>
+
+<div id="game">
+    <p>Pyramus: <span id="pyramus">0</span>/20</p>
+    <p>Thisbe: <span id="thisbe">0</span>/20</p>
+    <p id="message">Click Roll Dice to begin!</p>
+</div>
+
+<script>
+let pyramus = 0;
+let thisbe = 0;
+let turn = "Pyramus";
+
+function rollDice() {
+    let roll = Math.floor(Math.random() * 6) + 1;
+
+    if (turn === "Pyramus") {
+        pyramus += roll;
+        document.getElementById("pyramus").textContent = pyramus;
+        turn = "Thisbe";
+    } else {
+        thisbe += roll;
+        document.getElementById("thisbe").textContent = thisbe;
+        turn = "Pyramus";
+    }
+
+    document.getElementById("message").textContent =
+        turn + "'s turn next.";
+
+    if (pyramus >= 20 && thisbe >= 20) {
+        document.getElementById("message").textContent =
+        "🎉 Pyramus and Thisbe have reunited! You win!";
+    }
+}
+</script>
+
+</body>
+</html>
